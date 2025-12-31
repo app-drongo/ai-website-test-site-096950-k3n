@@ -2,47 +2,35 @@
 
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { Github, Twitter, Linkedin } from 'lucide-react';
 import { useSmartNavigation } from '@/hooks/useSmartNavigation';
 
 const DEFAULT_FOOTER = {
-  companyName: 'Test Site',
-  tagline: 'Streamlined testing solutions for developers who value efficiency and precision.',
-  copyright: '© 2024 Test Site. All rights reserved.',
-
-  // Product Links
-  productTitle: 'Product',
-  productLinks: [
-    { label: 'Testing Suite', href: '/testing-suite' },
-    { label: 'API Tools', href: '/api-tools' },
-    { label: 'Integration Hub', href: '/integrations' },
-  ],
-
-  // Company Links
-  companyTitle: 'Company',
-  companyLinks: [
-    { label: 'About Us', href: '/about' },
-    { label: 'Careers', href: '/careers' },
-    { label: 'Contact', href: '/contact' },
-  ],
-
-  // Developer Resources
-  developersTitle: 'Developers',
-  developerLinks: [
+  brand: 'Test Site',
+  description: 'Streamlined testing for modern development teams.',
+  quickLinks: [
+    { label: 'Features', href: '#features' },
+    { label: 'Pricing', href: '#pricing' },
     { label: 'Documentation', href: '/docs' },
-    { label: 'API Reference', href: '/api' },
-    { label: 'GitHub', href: 'https://github.com' },
+    { label: 'Support', href: '/support' },
   ],
-
-  // Social Links
-  socialTitle: 'Connect',
-  githubHref: 'https://github.com',
-  twitterHref: 'https://twitter.com',
-  linkedinHref: 'https://linkedin.com',
-
-  // Legal Links
-  privacyHref: '/privacy',
-  termsHref: '/terms',
+  productLinks: [
+    { label: 'API Testing', href: '/api-testing' },
+    { label: 'Load Testing', href: '/load-testing' },
+    { label: 'Monitoring', href: '/monitoring' },
+  ],
+  companyLinks: [
+    { label: 'About', href: '/about' },
+    { label: 'Blog', href: '/blog' },
+    { label: 'Careers', href: '/careers' },
+  ],
+  ctaText: 'Start Free Trial',
+  ctaHref: '/get-started',
+  ctaDescription: 'Ready to streamline your testing workflow?',
+  copyright: '© 2024 Test Site. All rights reserved.',
+  legalLinks: [
+    { label: 'Privacy Policy', href: '/privacy' },
+    { label: 'Terms of Service', href: '/terms' },
+  ],
 } as const;
 
 type FooterProps = Partial<typeof DEFAULT_FOOTER>;
@@ -52,82 +40,50 @@ export default function Footer(props: FooterProps) {
   const navigate = useSmartNavigation();
 
   const handleLinkClick = (href: string) => {
-    if (href.startsWith('http')) {
-      window.open(href, '_blank', 'noopener,noreferrer');
-    } else {
-      navigate(href);
-    }
+    navigate(href);
   };
 
   return (
-    <footer id="footer" className="bg-muted text-muted-foreground border-t border-border">
-      <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
-        {/* Main Footer Content */}
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Company Info */}
-          <div className="lg:col-span-1">
-            <h3 className="text-lg font-semibold text-foreground mb-4">
-              <span data-editable="companyName">{config.companyName}</span>
+    <footer id="footer" className="bg-muted/30 border-t border-border">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 lg:gap-12">
+          {/* Brand Section */}
+          <div className="lg:col-span-2">
+            <h3 className="text-xl font-bold text-foreground mb-4">
+              <span data-editable="brand">{config.brand}</span>
             </h3>
-            <p className="text-sm leading-relaxed mb-6">
-              <span data-editable="tagline">{config.tagline}</span>
+            <p className="text-muted-foreground mb-6 max-w-sm leading-relaxed">
+              <span data-editable="description">{config.description}</span>
             </p>
-
-            {/* Social Links */}
-            <div className="flex space-x-4">
+            <div className="space-y-4">
+              <p className="text-sm text-muted-foreground">
+                <span data-editable="ctaDescription">{config.ctaDescription}</span>
+              </p>
               <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => handleLinkClick(config.githubHref)}
-                data-editable-href="githubHref"
-                data-href={config.githubHref}
-                className="p-2 hover:bg-accent hover:text-accent-foreground"
-                aria-label="GitHub"
+                onClick={() => handleLinkClick(config.ctaHref)}
+                className="bg-primary text-primary-foreground hover:bg-primary/90"
+                data-editable-href="ctaHref"
+                data-href={config.ctaHref}
               >
-                <Github className="h-4 w-4" />
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => handleLinkClick(config.twitterHref)}
-                data-editable-href="twitterHref"
-                data-href={config.twitterHref}
-                className="p-2 hover:bg-accent hover:text-accent-foreground"
-                aria-label="Twitter"
-              >
-                <Twitter className="h-4 w-4" />
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => handleLinkClick(config.linkedinHref)}
-                data-editable-href="linkedinHref"
-                data-href={config.linkedinHref}
-                className="p-2 hover:bg-accent hover:text-accent-foreground"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-4 w-4" />
+                <span data-editable="ctaText">{config.ctaText}</span>
               </Button>
             </div>
           </div>
 
           {/* Product Links */}
           <div>
-            <h4 className="text-sm font-semibold text-foreground mb-4">
-              <span data-editable="productTitle">{config.productTitle}</span>
-            </h4>
-            <ul className="space-y-3">
+            <h4 className="text-sm font-semibold text-foreground mb-6">Product</h4>
+            <ul className="space-y-4">
               {config.productLinks.map((link, idx) => (
                 <li key={idx}>
-                  <Button
-                    variant="ghost"
+                  <button
                     onClick={() => handleLinkClick(link.href)}
+                    className="text-muted-foreground hover:text-foreground transition-colors text-sm"
                     data-editable-href={`productLinks[${idx}].href`}
                     data-href={link.href}
-                    className="h-auto p-0 text-sm text-muted-foreground hover:text-foreground justify-start"
                   >
                     <span data-editable={`productLinks[${idx}].label`}>{link.label}</span>
-                  </Button>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -135,76 +91,62 @@ export default function Footer(props: FooterProps) {
 
           {/* Company Links */}
           <div>
-            <h4 className="text-sm font-semibold text-foreground mb-4">
-              <span data-editable="companyTitle">{config.companyTitle}</span>
-            </h4>
-            <ul className="space-y-3">
+            <h4 className="text-sm font-semibold text-foreground mb-6">Company</h4>
+            <ul className="space-y-4">
               {config.companyLinks.map((link, idx) => (
                 <li key={idx}>
-                  <Button
-                    variant="ghost"
+                  <button
                     onClick={() => handleLinkClick(link.href)}
+                    className="text-muted-foreground hover:text-foreground transition-colors text-sm"
                     data-editable-href={`companyLinks[${idx}].href`}
                     data-href={link.href}
-                    className="h-auto p-0 text-sm text-muted-foreground hover:text-foreground justify-start"
                   >
                     <span data-editable={`companyLinks[${idx}].label`}>{link.label}</span>
-                  </Button>
+                  </button>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Developer Resources */}
+          {/* Resources Links */}
           <div>
-            <h4 className="text-sm font-semibold text-foreground mb-4">
-              <span data-editable="developersTitle">{config.developersTitle}</span>
-            </h4>
-            <ul className="space-y-3">
-              {config.developerLinks.map((link, idx) => (
+            <h4 className="text-sm font-semibold text-foreground mb-6">Resources</h4>
+            <ul className="space-y-4">
+              {config.quickLinks.map((link, idx) => (
                 <li key={idx}>
-                  <Button
-                    variant="ghost"
+                  <button
                     onClick={() => handleLinkClick(link.href)}
-                    data-editable-href={`developerLinks[${idx}].href`}
+                    className="text-muted-foreground hover:text-foreground transition-colors text-sm"
+                    data-editable-href={`quickLinks[${idx}].href`}
                     data-href={link.href}
-                    className="h-auto p-0 text-sm text-muted-foreground hover:text-foreground justify-start"
                   >
-                    <span data-editable={`developerLinks[${idx}].label`}>{link.label}</span>
-                  </Button>
+                    <span data-editable={`quickLinks[${idx}].label`}>{link.label}</span>
+                  </button>
                 </li>
               ))}
             </ul>
           </div>
         </div>
 
-        <Separator className="my-8" />
+        <Separator className="my-12" />
 
-        {/* Bottom Section */}
-        <div className="flex flex-col sm:flex-row justify-between items-center space-y-4 sm:space-y-0">
-          <p className="text-sm text-muted-foreground">
+        {/* Bottom Bar */}
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-muted-foreground text-sm">
             <span data-editable="copyright">{config.copyright}</span>
           </p>
-
-          <div className="flex space-x-6">
-            <Button
-              variant="ghost"
-              onClick={() => handleLinkClick(config.privacyHref)}
-              data-editable-href="privacyHref"
-              data-href={config.privacyHref}
-              className="h-auto p-0 text-sm text-muted-foreground hover:text-foreground"
-            >
-              Privacy Policy
-            </Button>
-            <Button
-              variant="ghost"
-              onClick={() => handleLinkClick(config.termsHref)}
-              data-editable-href="termsHref"
-              data-href={config.termsHref}
-              className="h-auto p-0 text-sm text-muted-foreground hover:text-foreground"
-            >
-              Terms of Service
-            </Button>
+          <div className="flex items-center gap-6">
+            {config.legalLinks.map((link, idx) => (
+              <button
+                key={idx}
+                onClick={() => handleLinkClick(link.href)}
+                className="text-muted-foreground hover:text-foreground transition-colors text-sm"
+                data-editable-href={`legalLinks[${idx}].href`}
+                data-href={link.href}
+              >
+                <span data-editable={`legalLinks[${idx}].label`}>{link.label}</span>
+              </button>
+            ))}
           </div>
         </div>
       </div>
